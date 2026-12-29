@@ -114,7 +114,13 @@ body,
   overscroll-behavior-y: none;
 }
 
-h1, h2, h3, h4, h5, h6, .font-head {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-head {
   font-family: var(--wm-font-head);
   letter-spacing: -0.02em;
   margin: 0;
@@ -168,6 +174,7 @@ button {
   .wm-mobile-stage {
     background: var(--wm-bg-elevated);
   }
+
   .wm-mobile-app {
     box-shadow: 0 0 40px rgba(41, 28, 14, 0.12);
     border-left: 1px solid var(--wm-border);
@@ -210,10 +217,12 @@ button {
 .wm-scroll::-webkit-scrollbar {
   width: 4px;
 }
+
 .wm-scroll::-webkit-scrollbar-thumb {
   background: rgba(110, 71, 59, 0.28);
   border-radius: 999px;
 }
+
 [data-theme='dark'] .wm-scroll::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.18);
 }
@@ -241,13 +250,11 @@ button {
   height: 170px;
   border-radius: 50%;
   pointer-events: none;
-  background: repeating-radial-gradient(
-    circle at 50% 50%,
-    rgba(240, 180, 92, 0.08) 0px,
-    rgba(240, 180, 92, 0.08) 2px,
-    transparent 3px,
-    transparent 12px
-  );
+  background: repeating-radial-gradient(circle at 50% 50%,
+      rgba(240, 180, 92, 0.08) 0px,
+      rgba(240, 180, 92, 0.08) 2px,
+      transparent 3px,
+      transparent 12px);
 }
 
 .wm-header-row {
@@ -398,6 +405,7 @@ button {
   background: var(--wm-primary);
   color: #ffffff;
 }
+
 .wm-btn-primary:hover:not(:disabled) {
   background: var(--wm-primary-hover);
 }
@@ -406,6 +414,7 @@ button {
   background: var(--wm-amber);
   color: #17231c;
 }
+
 .wm-btn-amber:hover:not(:disabled) {
   background: #e7a744;
 }
@@ -420,6 +429,7 @@ button {
   color: var(--wm-text);
   border-color: var(--wm-border-strong);
 }
+
 .wm-btn-outline:hover:not(:disabled) {
   border-color: var(--wm-primary);
   background: var(--wm-primary-soft);
@@ -525,6 +535,7 @@ button {
   padding-bottom: 4px;
   scrollbar-width: none;
 }
+
 .wm-hscroll::-webkit-scrollbar {
   display: none;
 }
@@ -563,14 +574,46 @@ button {
   letter-spacing: 0.01em;
 }
 
-.wm-pill.success { background: var(--wm-success-bg); color: var(--wm-success); }
-.wm-pill.warning { background: var(--wm-warning-bg); color: var(--wm-warning); }
-.wm-pill.danger  { background: var(--wm-danger-bg); color: var(--wm-danger); }
-.wm-pill.info    { background: var(--wm-info-bg); color: var(--wm-info); }
-.wm-pill.teak    { background: var(--wm-teak-soft); color: var(--wm-teak); }
-.wm-pill.amber   { background: var(--wm-amber-soft); color: var(--wm-teak); }
-.wm-pill.primary { background: var(--wm-primary-soft); color: var(--wm-primary); }
-.wm-pill.muted   { background: var(--wm-card-muted); color: var(--wm-text-muted); border: 1px solid var(--wm-border); }
+.wm-pill.success {
+  background: var(--wm-success-bg);
+  color: var(--wm-success);
+}
+
+.wm-pill.warning {
+  background: var(--wm-warning-bg);
+  color: var(--wm-warning);
+}
+
+.wm-pill.danger {
+  background: var(--wm-danger-bg);
+  color: var(--wm-danger);
+}
+
+.wm-pill.info {
+  background: var(--wm-info-bg);
+  color: var(--wm-info);
+}
+
+.wm-pill.teak {
+  background: var(--wm-teak-soft);
+  color: var(--wm-teak);
+}
+
+.wm-pill.amber {
+  background: var(--wm-amber-soft);
+  color: var(--wm-teak);
+}
+
+.wm-pill.primary {
+  background: var(--wm-primary-soft);
+  color: var(--wm-primary);
+}
+
+.wm-pill.muted {
+  background: var(--wm-card-muted);
+  color: var(--wm-text-muted);
+  border: 1px solid var(--wm-border);
+}
 
 /* Sample Data subtle label */
 .wm-sample-tag {
@@ -692,93 +735,74 @@ button {
 
 .wood-teak {
   background:
-    repeating-linear-gradient(
-      94deg,
+    repeating-linear-gradient(94deg,
       rgba(68, 35, 9, 0.28) 0px,
       rgba(68, 35, 9, 0.28) 2px,
       transparent 2px,
-      transparent 9px
-    ),
-    repeating-radial-gradient(
-      ellipse at 25% 40%,
+      transparent 9px),
+    repeating-radial-gradient(ellipse at 25% 40%,
       rgba(125, 68, 17, 0.34) 0px,
       transparent 7px,
       rgba(82, 42, 8, 0.25) 14px,
-      transparent 22px
-    ),
+      transparent 22px),
     linear-gradient(135deg, #c6863c 0%, #9b5a19 52%, #76400d 100%);
 }
 
 .wood-burma {
   background:
-    repeating-linear-gradient(
-      87deg,
+    repeating-linear-gradient(87deg,
       rgba(49, 25, 7, 0.24) 0px,
       rgba(49, 25, 7, 0.24) 1.5px,
       transparent 2px,
-      transparent 7px
-    ),
-    repeating-radial-gradient(
-      circle at 75% 60%,
+      transparent 7px),
+    repeating-radial-gradient(circle at 75% 60%,
       rgba(240, 180, 92, 0.26) 0px,
       transparent 6px,
-      rgba(90, 46, 12, 0.32) 12px
-    ),
+      rgba(90, 46, 12, 0.32) 12px),
     linear-gradient(135deg, #d89b4f 0%, #a5641f 48%, #6d3c10 100%);
 }
 
 .wood-sal {
   background:
-    repeating-linear-gradient(
-      100deg,
+    repeating-linear-gradient(100deg,
       rgba(56, 30, 13, 0.28) 0px,
       transparent 3px,
       rgba(92, 48, 22, 0.25) 8px,
-      transparent 13px
-    ),
+      transparent 13px),
     linear-gradient(140deg, #9a6037 0%, #6f3f21 55%, #4d2914 100%);
 }
 
 .wood-rosewood {
   background:
-    repeating-linear-gradient(
-      92deg,
+    repeating-linear-gradient(92deg,
       rgba(22, 9, 10, 0.45) 0px,
       transparent 4px,
       rgba(92, 32, 26, 0.3) 9px,
-      transparent 14px
-    ),
-    repeating-radial-gradient(
-      ellipse at 30% 65%,
+      transparent 14px),
+    repeating-radial-gradient(ellipse at 30% 65%,
       rgba(130, 52, 38, 0.22) 0px,
-      transparent 12px
-    ),
+      transparent 12px),
     linear-gradient(135deg, #6b2a22 0%, #441916 55%, #2a0d0d 100%);
 }
 
 .wood-pine {
   background:
-    repeating-linear-gradient(
-      90deg,
+    repeating-linear-gradient(90deg,
       rgba(160, 118, 62, 0.2) 0px,
       transparent 5px,
       rgba(128, 92, 46, 0.2) 11px,
-      transparent 17px
-    ),
-    repeating-radial-gradient(
-      circle at 60% 35%,
+      transparent 17px),
+    repeating-radial-gradient(circle at 60% 35%,
       rgba(120, 82, 36, 0.3) 0px,
       rgba(120, 82, 36, 0.3) 4px,
       transparent 6px,
-      transparent 18px
-    ),
+      transparent 18px),
     linear-gradient(135deg, #ebd2a2 0%, #d8b57c 55%, #be945a 100%);
 }
 
 .wood-plywood {
   background:
-    repeating-linear-gradient(
-      0deg,
+    repeating-linear-gradient(0deg,
       #d8b989 0px,
       #d8b989 4px,
       #9c6b39 4px,
@@ -786,8 +810,7 @@ button {
       #e8cfa3 7px,
       #e8cfa3 11px,
       #845328 11px,
-      #845328 13px
-    );
+      #845328 13px);
 }
 
 .wood-mdf {
@@ -799,50 +822,41 @@ button {
 
 .wood-veneer {
   background:
-    repeating-linear-gradient(
-      125deg,
+    repeating-linear-gradient(125deg,
       rgba(48, 28, 12, 0.24) 0px,
       transparent 6px,
       rgba(224, 176, 110, 0.22) 12px,
-      transparent 18px
-    ),
+      transparent 18px),
     linear-gradient(135deg, #b58250 0%, #86552f 50%, #5a341a 100%);
 }
 
 .wood-door {
   background:
     linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, transparent 18%, transparent 82%, rgba(0, 0, 0, 0.22) 100%),
-    repeating-linear-gradient(
-      90deg,
+    repeating-linear-gradient(90deg,
       rgba(62, 34, 12, 0.22) 0px,
       transparent 3px,
-      rgba(90, 48, 16, 0.2) 8px
-    ),
+      rgba(90, 48, 16, 0.2) 8px),
     linear-gradient(180deg, #8b4f1b 0%, #683810 100%);
 }
 
 .wood-flooring {
   background:
-    repeating-linear-gradient(
-      0deg,
+    repeating-linear-gradient(0deg,
       rgba(46, 26, 9, 0.35) 0px,
       rgba(46, 26, 9, 0.35) 1.5px,
       transparent 1.5px,
-      transparent 22px
-    ),
-    repeating-linear-gradient(
-      90deg,
+      transparent 22px),
+    repeating-linear-gradient(90deg,
       rgba(255, 226, 180, 0.14) 0px,
       transparent 18px,
-      rgba(82, 46, 18, 0.2) 34px
-    ),
+      rgba(82, 46, 18, 0.2) 34px),
     linear-gradient(135deg, #bc854a 0%, #8d5c2d 60%, #74471f 100%);
 }
 
 .wood-endgrain {
   background:
-    repeating-radial-gradient(
-      circle at 50% 50%,
+    repeating-radial-gradient(circle at 50% 50%,
       #593312 0px,
       #593312 2px,
       #c99356 2px,
@@ -850,48 +864,39 @@ button {
       #8b5623 6px,
       #8b5623 8px,
       #d8a76c 8px,
-      #d8a76c 13px
-    );
+      #d8a76c 13px);
 }
 
 .wood-forest-panel {
   background:
-    repeating-radial-gradient(
-      circle at 86% 18%,
+    repeating-radial-gradient(circle at 86% 18%,
       rgba(225, 212, 194, 0.14) 0px,
       rgba(225, 212, 194, 0.14) 1.5px,
       transparent 2.5px,
-      transparent 13px
-    ),
-    repeating-linear-gradient(
-      96deg,
+      transparent 13px),
+    repeating-linear-gradient(96deg,
       rgba(255, 255, 255, 0.03) 0px,
       transparent 6px,
-      rgba(0, 0, 0, 0.16) 12px
-    ),
+      rgba(0, 0, 0, 0.16) 12px),
     linear-gradient(135deg, #6e473b 0%, #442b20 55%, #291c0e 100%);
 }
 
 .wood-machinery {
   background:
-    repeating-linear-gradient(
-      -45deg,
+    repeating-linear-gradient(-45deg,
       rgba(255, 255, 255, 0.06) 0px,
       rgba(255, 255, 255, 0.06) 6px,
       transparent 6px,
-      transparent 14px
-    ),
+      transparent 14px),
     linear-gradient(135deg, #334a41 0%, #1e3129 60%, #111f19 100%);
 }
 
 .wood-adhesive {
   background:
     radial-gradient(circle at 20% 25%, rgba(240, 180, 92, 0.35), transparent 55%),
-    repeating-linear-gradient(
-      0deg,
+    repeating-linear-gradient(0deg,
       rgba(255, 255, 255, 0.08) 0px,
-      transparent 8px
-    ),
+      transparent 8px),
     linear-gradient(135deg, #94540b 0%, #6d3c06 60%, #3d2204 100%);
 }
 
@@ -953,13 +958,11 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(41, 28, 14, 0.88) 0%,
-    rgba(41, 28, 14, 0.62) 38%,
-    rgba(41, 28, 14, 0.16) 72%,
-    rgba(41, 28, 14, 0.05) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(41, 28, 14, 0.88) 0%,
+      rgba(41, 28, 14, 0.62) 38%,
+      rgba(41, 28, 14, 0.16) 72%,
+      rgba(41, 28, 14, 0.05) 100%);
   z-index: 1;
   pointer-events: none;
 }
@@ -972,14 +975,72 @@ button {
 }
 
 .wm-cat-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .wm-cat-list-card {
   width: 100%;
-  height: 108px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  border-radius: 18px;
+  justify-content: space-between;
+  border: 1px solid rgba(167, 141, 120, 0.28);
+  box-shadow: 0 6px 18px rgba(41, 28, 14, 0.12);
+}
+
+.wm-cat-list-card .wm-cat-photo-right {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.96;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.wm-cat-list-card::before {
+  background: linear-gradient(
+    180deg,
+    rgba(41, 28, 14, 0.82) 0%,
+    rgba(41, 28, 14, 0.32) 48%,
+    rgba(41, 28, 14, 0.66) 100%
+  );
+}
+
+.wm-cat-list-card .wm-cat-top-left {
+  max-width: 100%;
+  padding: 13px 12px 0;
+  gap: 4px;
+}
+
+.wm-cat-list-card .wm-cat-heading {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.wm-cat-list-card .wm-cat-bottom {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wm-cat-list-card .wm-cat-count {
+  font-size: 10px;
+  padding: 3px 8px;
+  background: rgba(247, 241, 232, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.wm-cat-list-card .wm-cat-live {
+  font-size: 9.5px;
+  padding: 3px 7px;
 }
 
 .wm-cat-hero {
@@ -1357,13 +1418,29 @@ button {
   display: block;
 }
 
-.wm-splash-dot.d1 { background: #13542d; }
-.wm-splash-dot.d2 { background: #d49c46; }
-.wm-splash-dot.d3 { background: #7b0d20; }
+.wm-splash-dot.d1 {
+  background: #13542d;
+}
 
-[data-theme='dark'] .wm-splash-dot.d1 { background: #6fd396; }
-[data-theme='dark'] .wm-splash-dot.d2 { background: #f0b45c; }
-[data-theme='dark'] .wm-splash-dot.d3 { background: #e87285; }
+.wm-splash-dot.d2 {
+  background: #d49c46;
+}
+
+.wm-splash-dot.d3 {
+  background: #7b0d20;
+}
+
+[data-theme='dark'] .wm-splash-dot.d1 {
+  background: #6fd396;
+}
+
+[data-theme='dark'] .wm-splash-dot.d2 {
+  background: #f0b45c;
+}
+
+[data-theme='dark'] .wm-splash-dot.d3 {
+  background: #e87285;
+}
 
 .wm-splash-skip {
   position: absolute;
@@ -1482,6 +1559,7 @@ button {
   .wm-otp-row {
     gap: 5px;
   }
+
   .wm-otp-box {
     height: 48px;
     font-size: 19px;
@@ -1662,10 +1740,12 @@ button {
   body * {
     visibility: hidden;
   }
+
   .wm-pdf-paper,
   .wm-pdf-paper * {
     visibility: visible;
   }
+
   .wm-pdf-paper {
     position: fixed;
     inset: 16px;
@@ -1680,22 +1760,62 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.mt-1 { margin-top: 4px; }
-.mt-2 { margin-top: 8px; }
-.mt-3 { margin-top: 12px; }
-.mb-1 { margin-bottom: 4px; }
-.mb-2 { margin-bottom: 8px; }
-.mb-3 { margin-bottom: 12px; }
-.text-xs { font-size: 11px; }
-.text-sm { font-size: 12.5px; }
-.text-muted { color: var(--wm-text-muted); }
-.text-subtle { color: var(--wm-text-subtle); }
-.fw-700 { font-weight: 700; }
-.fw-600 { font-weight: 600; }
-.tabular { font-variant-numeric: tabular-nums; }
+
+.mt-1 {
+  margin-top: 4px;
+}
+
+.mt-2 {
+  margin-top: 8px;
+}
+
+.mt-3 {
+  margin-top: 12px;
+}
+
+.mb-1 {
+  margin-bottom: 4px;
+}
+
+.mb-2 {
+  margin-bottom: 8px;
+}
+
+.mb-3 {
+  margin-bottom: 12px;
+}
+
+.text-xs {
+  font-size: 11px;
+}
+
+.text-sm {
+  font-size: 12.5px;
+}
+
+.text-muted {
+  color: var(--wm-text-muted);
+}
+
+.text-subtle {
+  color: var(--wm-text-subtle);
+}
+
+.fw-700 {
+  font-weight: 700;
+}
+
+.fw-600 {
+  font-weight: 600;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

@@ -892,71 +892,46 @@ export default function BuyerApp() {
           </div>
         </div>
 
-        {/* All Categories — Featured-style vertical scroll cards (NO icons, heading top-left) */}
+        {/* All Categories — Clean 2-column square grid */}
         {showingAllCategories ? (
           <div className="wm-section">
             <div className="wm-section-head">
-              <h3 className="wm-section-title">Explore Categories ({CATEGORIES.length})</h3>
-              <span className="text-xs text-muted">Tap any card</span>
+              <h3 className="wm-section-title">All Categories ({CATEGORIES.length})</h3>
+              <span className="text-xs text-muted">Tap to explore</span>
             </div>
-            <div className="wm-cat-stack" ref={(el) => {
-              if (!el) return;
-              const scroller = el.closest('.wm-scroll');
-              if (!scroller || el.dataset.wmScrollBound) return;
-              el.dataset.wmScrollBound = '1';
-              const items = Array.from(el.querySelectorAll('.wm-cat-scroll-item'));
-              const update = () => {
-                const viewTop = scroller.getBoundingClientRect().top;
-                const viewH = scroller.clientHeight || 640;
-                items.forEach((item) => {
-                  const r = item.getBoundingClientRect();
-                  const center = r.top - viewTop + r.height * 0.5;
-                  const dist = Math.abs(center - viewH * 0.46);
-                  const ratio = Math.max(0, 1 - dist / (viewH * 0.95));
-                  item.style.transform = `scale(${0.96 + ratio * 0.04}) translateY(${(1 - ratio) * 4}px)`;
-                  item.style.opacity = `${Math.max(0.76, 0.72 + ratio * 0.28)}`;
-                });
-              };
-              scroller.addEventListener('scroll', update, { passive: true });
-              requestAnimationFrame(update);
-            }}>
+            <div className="wm-cat-stack">
               {CATEGORIES.map((cat, idx) => {
                 const liveCount = publishedProducts.filter((p) => p.categoryId === cat.id).length;
                 return (
-                  <div
+                  <motion.button
                     key={cat.id}
-                    className="wm-cat-scroll-item"
-                    style={{ transition: 'transform 0.14s ease-out, opacity 0.14s ease-out', willChange: 'transform, opacity' }}
+                    type="button"
+                    className={`wm-cat-featured-card wm-cat-list-card ${cat.img ? 'has-photo' : `wood-tex ${cat.tex}`}`}
+                    initial={{ opacity: 0, y: 14, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    whileTap={{ scale: 0.96 }}
+                    transition={{ duration: 0.28, delay: Math.min(idx * 0.03, 0.28), ease: [0.22, 1, 0.36, 1] }}
+                    onClick={() => setSelectedCat(cat.id)}
                   >
-                    <motion.button
-                      type="button"
-                      className={`wm-cat-featured-card wm-cat-list-card ${cat.img ? 'has-photo' : `wood-tex ${cat.tex}`}`}
-                      initial={{ opacity: 0, y: 18 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ duration: 0.32, delay: Math.min(idx * 0.04, 0.36), ease: [0.22, 1, 0.36, 1] }}
-                      onClick={() => setSelectedCat(cat.id)}
-                    >
-                      {cat.img && (
-                        <img
-                          src={cat.img}
-                          alt=""
-                          aria-hidden="true"
-                          className="wm-cat-photo-right"
-                          loading="lazy"
-                        />
+                    {cat.img && (
+                      <img
+                        src={cat.img}
+                        alt=""
+                        aria-hidden="true"
+                        className="wm-cat-photo-right"
+                        loading="lazy"
+                      />
+                    )}
+                    <div className="wm-cat-top-left">
+                      <div className="wm-cat-heading">{cat.name}</div>
+                    </div>
+                    <div className="wm-cat-bottom">
+                      <span className="wm-cat-count">{cat.count} items</span>
+                      {liveCount > 0 && (
+                        <span className="wm-cat-live">{liveCount} live</span>
                       )}
-                      <div className="wm-cat-top-left">
-                        <div className="wm-cat-heading lg">{cat.name}</div>
-                        <div className="wm-cat-count-row">
-                          <span className="wm-cat-count">{cat.count} items</span>
-                          {liveCount > 0 && (
-                            <span className="wm-cat-live">{liveCount} live now</span>
-                          )}
-                        </div>
-                      </div>
-                    </motion.button>
-                  </div>
+                    </div>
+                  </motion.button>
                 );
               })}
             </div>
@@ -1227,154 +1202,154 @@ export default function BuyerApp() {
       0
     );
     return (
-    <div className="wm-scroll">
-      <div className="wm-header">
-        <div className="wm-header-row" style={{ alignItems: 'flex-start' }}>
-          <div className="wm-row" style={{ gap: 10, minWidth: 0, flex: 1, alignItems: 'flex-start' }}>
-            <button type="button" className="wm-header-btn" style={{ width: 34, height: 34, marginTop: 2 }} onClick={() => setBuyerTab('home')} aria-label="Back to home">
-              <ArrowLeft size={16} />
-            </button>
-            <Avatar
-              src={state.buyerLoggedIn ? state.buyerProfile.avatar : null}
-              name={state.buyerLoggedIn ? state.buyerProfile.name : 'Guest'}
-              preset={state.buyerLoggedIn ? state.buyerProfile.avatarPreset : 'teak'}
-              size={58}
-              ringWidth={2.5}
-              borderColor="#e1d4c2"
-              showEdit={state.buyerLoggedIn}
-              onEdit={() => requireBuyerAuth('update your profile photo', () => setShowPicSheet(true))}
-            />
-            <div style={{ minWidth: 0 }}>
-              <h2 className="truncate" style={{ fontSize: 18, fontWeight: 800, color: '#fff' }}>
-                {state.buyerLoggedIn ? state.buyerProfile.name : 'Guest Buyer'}
-              </h2>
-              <div className="text-xs truncate mt-1" style={{ opacity: 0.88 }}>
-                {state.buyerLoggedIn ? (state.buyerProfile.businessName || state.buyerProfile.buyerType) : 'Exploring WoodMart without login'}
-              </div>
-              {state.buyerLoggedIn ? (
-                <>
-                  <div className="text-xs tabular" style={{ opacity: 0.8 }}>+91 {state.buyerProfile.mobile}</div>
+      <div className="wm-scroll">
+        <div className="wm-header">
+          <div className="wm-header-row" style={{ alignItems: 'flex-start' }}>
+            <div className="wm-row" style={{ gap: 10, minWidth: 0, flex: 1, alignItems: 'flex-start' }}>
+              <button type="button" className="wm-header-btn" style={{ width: 34, height: 34, marginTop: 2 }} onClick={() => setBuyerTab('home')} aria-label="Back to home">
+                <ArrowLeft size={16} />
+              </button>
+              <Avatar
+                src={state.buyerLoggedIn ? state.buyerProfile.avatar : null}
+                name={state.buyerLoggedIn ? state.buyerProfile.name : 'Guest'}
+                preset={state.buyerLoggedIn ? state.buyerProfile.avatarPreset : 'teak'}
+                size={58}
+                ringWidth={2.5}
+                borderColor="#e1d4c2"
+                showEdit={state.buyerLoggedIn}
+                onEdit={() => requireBuyerAuth('update your profile photo', () => setShowPicSheet(true))}
+              />
+              <div style={{ minWidth: 0 }}>
+                <h2 className="truncate" style={{ fontSize: 18, fontWeight: 800, color: '#fff' }}>
+                  {state.buyerLoggedIn ? state.buyerProfile.name : 'Guest Buyer'}
+                </h2>
+                <div className="text-xs truncate mt-1" style={{ opacity: 0.88 }}>
+                  {state.buyerLoggedIn ? (state.buyerProfile.businessName || state.buyerProfile.buyerType) : 'Exploring WoodMart without login'}
+                </div>
+                {state.buyerLoggedIn ? (
+                  <>
+                    <div className="text-xs tabular" style={{ opacity: 0.8 }}>+91 {state.buyerProfile.mobile}</div>
+                    <button
+                      type="button"
+                      className="wm-link-btn text-xs mt-1"
+                      style={{ color: '#e1d4c2', padding: 0 }}
+                      onClick={() => setShowPicSheet(true)}
+                    >
+                      {state.buyerProfile.avatar ? 'Change profile photo' : '+ Add profile photo'}
+                    </button>
+                  </>
+                ) : (
                   <button
                     type="button"
-                    className="wm-link-btn text-xs mt-1"
-                    style={{ color: '#e1d4c2', padding: 0 }}
-                    onClick={() => setShowPicSheet(true)}
+                    className="wm-btn wm-btn-amber wm-btn-sm mt-2"
+                    style={{ minHeight: 30, padding: '4px 12px', fontSize: 11.5 }}
+                    onClick={() => setScreen('role')}
                   >
-                    {state.buyerProfile.avatar ? 'Change profile photo' : '+ Add profile photo'}
+                    Sign In / Register
                   </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  className="wm-btn wm-btn-amber wm-btn-sm mt-2"
-                  style={{ minHeight: 30, padding: '4px 12px', fontSize: 11.5 }}
-                  onClick={() => setScreen('role')}
-                >
-                  Sign In / Register
-                </button>
-              )}
-            </div>
-          </div>
-          <button type="button" className="wm-header-btn" onClick={toggleTheme} aria-label="Toggle theme">
-            {state.theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
-        </div>
-        {state.buyerLoggedIn && (
-          <div className="wm-row mt-3" style={{ gap: 8, position: 'relative', zIndex: 1 }}>
-            <span className="wm-pill" style={{ background: 'rgba(225,212,194,0.18)', color: '#f7f1e8' }}>
-              {state.enquiries.length} Enquiries
-            </span>
-            <span className="wm-pill" style={{ background: 'rgba(225,212,194,0.18)', color: '#f7f1e8' }}>
-              {totalQuotes} Quotations
-            </span>
-            <span className="wm-pill" style={{ background: 'rgba(225,212,194,0.18)', color: '#f7f1e8' }}>
-              {state.wishlistProductIds.length} Saved
-            </span>
-          </div>
-        )}
-      </div>
-
-      {state.buyerLoggedIn ? (
-        <div className="wm-section">
-          <div className="wm-card">
-            <div className="wm-kv"><span className="k">City / State</span><span className="v">{state.buyerProfile.city}, {state.buyerProfile.state}</span></div>
-            <div className="wm-kv"><span className="k">GSTIN</span><span className="v tabular">{state.buyerProfile.gstNumber || 'Not added'}</span></div>
-            <div className="wm-kv"><span className="k">Email</span><span className="v">{state.buyerProfile.email || 'Not added'}</span></div>
-            <button type="button" className="wm-btn wm-btn-soft wm-btn-sm wm-btn-full mt-2" onClick={() => { setProfForm({ ...state.buyerProfile }); setShowEditProfile(true); }}>
-              <Edit3 size={14} /> Edit Profile
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className="wm-section">
-          <div className="wm-card">
-            <h4 style={{ fontSize: 15, fontWeight: 700 }}>Unlock Enquiries &amp; Quotes</h4>
-            <p className="text-xs text-muted mt-1 mb-3" style={{ lineHeight: 1.5 }}>
-              Sign in or register as a Buyer to send multi-supplier enquiries, chat, save timber items, and compare quotations.
-            </p>
-            <button type="button" className="wm-btn wm-btn-primary wm-btn-full" onClick={() => setScreen('profile-setup', 'buyer')}>
-              Register New Buyer Account
-            </button>
-            <button type="button" className="wm-btn wm-btn-outline wm-btn-full mt-2" onClick={() => setScreen('phone', 'buyer')}>
-              Already registered? Sign In
-            </button>
-          </div>
-        </div>
-      )}
-
-      <div className="wm-section" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {[
-          { icon: Calculator, label: 'CFT & Wood Unit Calculator', sub: 'CFT, CMT, Sq.ft, Sq.m & cost', onClick: () => setShowCalc(true) },
-          { icon: Bookmark, label: `Saved Items (${state.wishlistProductIds.length} products, ${state.wishlistSupplierIds.length} suppliers)`, sub: 'Wishlist & recently viewed', onClick: () => setShowSaved(true) },
-          { icon: MapPin, label: `Saved Addresses (${state.buyerProfile.addresses.length})`, sub: 'Manage factory & yard locations', onClick: () => setShowAddresses(true) },
-          { icon: Phone, label: 'Change Mobile Number', sub: `+91 ${state.buyerProfile.mobile}`, onClick: () => { setNewMobile(state.buyerProfile.mobile); setNewMobileErr(''); setShowChangeMobile(true); } },
-          { icon: Bell, label: 'Notification Preferences', sub: 'Enquiry, quote & chat alerts', onClick: () => setShowNotifPrefs(true) },
-          { icon: HelpCircle, label: 'Help, Support & Complaints', sub: `${state.complaints.length} open tickets`, onClick: () => setShowSupport(true) },
-          { icon: Repeat, label: 'Switch to Seller App', sub: 'View live leads in Bhopal Timber Corp', onClick: switchRoleLive },
-          { icon: RotateCcw, label: 'Replay Splash & Reset Demo', sub: 'Restore Bhopal 500 CFT scenario', onClick: () => { resetDemo(); replaySplash(); } },
-        ].map((item) => {
-          const Icon = item.icon;
-          return (
-            <button key={item.label} type="button" className="wm-card" style={{ width: '100%', textAlign: 'left', padding: 12 }} onClick={item.onClick}>
-              <div className="wm-between">
-                <div className="wm-row" style={{ gap: 10 }}>
-                  <div style={{ width: 36, height: 36, borderRadius: 11, background: 'var(--wm-primary-soft)', color: 'var(--wm-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Icon size={17} />
-                  </div>
-                  <div>
-                    <div className="text-sm fw-700">{item.label}</div>
-                    <div className="text-xs text-muted">{item.sub}</div>
-                  </div>
-                </div>
-                <ChevronRight size={16} color="var(--wm-text-subtle)" />
+                )}
               </div>
+            </div>
+            <button type="button" className="wm-header-btn" onClick={toggleTheme} aria-label="Toggle theme">
+              {state.theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
             </button>
-          );
-        })}
-
-        <div className="wm-grid-2 mt-1">
-          {state.buyerLoggedIn ? (
-            <>
-              <button type="button" className="wm-btn wm-btn-outline wm-btn-sm" onClick={logout}>
-                <LogOut size={15} /> Log Out
-              </button>
-              <button type="button" className="wm-btn wm-btn-danger wm-btn-sm" onClick={() => setShowDeleteConfirm(true)}>
-                <XCircle size={15} /> Delete Account
-              </button>
-            </>
-          ) : (
-            <button
-              type="button"
-              className="wm-btn wm-btn-primary wm-btn-full"
-              style={{ gridColumn: '1 / -1' }}
-              onClick={() => setScreen('role')}
-            >
-              Sign In / Register Buyer Account
-            </button>
+          </div>
+          {state.buyerLoggedIn && (
+            <div className="wm-row mt-3" style={{ gap: 8, position: 'relative', zIndex: 1 }}>
+              <span className="wm-pill" style={{ background: 'rgba(225,212,194,0.18)', color: '#f7f1e8' }}>
+                {state.enquiries.length} Enquiries
+              </span>
+              <span className="wm-pill" style={{ background: 'rgba(225,212,194,0.18)', color: '#f7f1e8' }}>
+                {totalQuotes} Quotations
+              </span>
+              <span className="wm-pill" style={{ background: 'rgba(225,212,194,0.18)', color: '#f7f1e8' }}>
+                {state.wishlistProductIds.length} Saved
+              </span>
+            </div>
           )}
         </div>
+
+        {state.buyerLoggedIn ? (
+          <div className="wm-section">
+            <div className="wm-card">
+              <div className="wm-kv"><span className="k">City / State</span><span className="v">{state.buyerProfile.city}, {state.buyerProfile.state}</span></div>
+              <div className="wm-kv"><span className="k">GSTIN</span><span className="v tabular">{state.buyerProfile.gstNumber || 'Not added'}</span></div>
+              <div className="wm-kv"><span className="k">Email</span><span className="v">{state.buyerProfile.email || 'Not added'}</span></div>
+              <button type="button" className="wm-btn wm-btn-soft wm-btn-sm wm-btn-full mt-2" onClick={() => { setProfForm({ ...state.buyerProfile }); setShowEditProfile(true); }}>
+                <Edit3 size={14} /> Edit Profile
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="wm-section">
+            <div className="wm-card">
+              <h4 style={{ fontSize: 15, fontWeight: 700 }}>Unlock Enquiries &amp; Quotes</h4>
+              <p className="text-xs text-muted mt-1 mb-3" style={{ lineHeight: 1.5 }}>
+                Sign in or register as a Buyer to send multi-supplier enquiries, chat, save timber items, and compare quotations.
+              </p>
+              <button type="button" className="wm-btn wm-btn-primary wm-btn-full" onClick={() => setScreen('profile-setup', 'buyer')}>
+                Register New Buyer Account
+              </button>
+              <button type="button" className="wm-btn wm-btn-outline wm-btn-full mt-2" onClick={() => setScreen('phone', 'buyer')}>
+                Already registered? Sign In
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="wm-section" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {[
+            { icon: Calculator, label: 'CFT & Wood Unit Calculator', sub: 'CFT, CMT, Sq.ft, Sq.m & cost', onClick: () => setShowCalc(true) },
+            { icon: Bookmark, label: `Saved Items (${state.wishlistProductIds.length} products, ${state.wishlistSupplierIds.length} suppliers)`, sub: 'Wishlist & recently viewed', onClick: () => setShowSaved(true) },
+            { icon: MapPin, label: `Saved Addresses (${state.buyerProfile.addresses.length})`, sub: 'Manage factory & yard locations', onClick: () => setShowAddresses(true) },
+            { icon: Phone, label: 'Change Mobile Number', sub: `+91 ${state.buyerProfile.mobile}`, onClick: () => { setNewMobile(state.buyerProfile.mobile); setNewMobileErr(''); setShowChangeMobile(true); } },
+            { icon: Bell, label: 'Notification Preferences', sub: 'Enquiry, quote & chat alerts', onClick: () => setShowNotifPrefs(true) },
+            { icon: HelpCircle, label: 'Help, Support & Complaints', sub: `${state.complaints.length} open tickets`, onClick: () => setShowSupport(true) },
+            { icon: Repeat, label: 'Switch to Seller App', sub: 'View live leads in Bhopal Timber Corp', onClick: switchRoleLive },
+            { icon: RotateCcw, label: 'Replay Splash & Reset Demo', sub: 'Restore Bhopal 500 CFT scenario', onClick: () => { resetDemo(); replaySplash(); } },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <button key={item.label} type="button" className="wm-card" style={{ width: '100%', textAlign: 'left', padding: 12 }} onClick={item.onClick}>
+                <div className="wm-between">
+                  <div className="wm-row" style={{ gap: 10 }}>
+                    <div style={{ width: 36, height: 36, borderRadius: 11, background: 'var(--wm-primary-soft)', color: 'var(--wm-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Icon size={17} />
+                    </div>
+                    <div>
+                      <div className="text-sm fw-700">{item.label}</div>
+                      <div className="text-xs text-muted">{item.sub}</div>
+                    </div>
+                  </div>
+                  <ChevronRight size={16} color="var(--wm-text-subtle)" />
+                </div>
+              </button>
+            );
+          })}
+
+          <div className="wm-grid-2 mt-1">
+            {state.buyerLoggedIn ? (
+              <>
+                <button type="button" className="wm-btn wm-btn-outline wm-btn-sm" onClick={logout}>
+                  <LogOut size={15} /> Log Out
+                </button>
+                <button type="button" className="wm-btn wm-btn-danger wm-btn-sm" onClick={() => setShowDeleteConfirm(true)}>
+                  <XCircle size={15} /> Delete Account
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className="wm-btn wm-btn-primary wm-btn-full"
+                style={{ gridColumn: '1 / -1' }}
+                onClick={() => setScreen('role')}
+              >
+                Sign In / Register Buyer Account
+              </button>
+            )}
+          </div>
+        </div>
       </div>
-    </div>
     );
   };
 
@@ -1548,7 +1523,7 @@ export default function BuyerApp() {
                   </div>
                   <div className="text-xs text-muted">GST 18% extra · MOQ {activeProduct.moq} {activeProduct.unit}</div>
                 </div>
-                <button type="button" className="wm-icon-btn" onClick={() => { navigator.clipboard?.writeText(`${activeProduct.title} - ${formatINR(activeProduct.price)}/${activeProduct.unit} on WoodMart`).catch(() => {}); toast('Product link summary copied'); }} aria-label="Share product">
+                <button type="button" className="wm-icon-btn" onClick={() => { navigator.clipboard?.writeText(`${activeProduct.title} - ${formatINR(activeProduct.price)}/${activeProduct.unit} on WoodMart`).catch(() => { }); toast('Product link summary copied'); }} aria-label="Share product">
                   <Share2 size={16} />
                 </button>
               </div>
