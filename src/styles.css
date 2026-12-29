@@ -104,12 +104,14 @@ body,
   margin: 0;
   padding: 0;
   width: 100%;
-  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
   font-family: var(--wm-font-body);
   color: var(--wm-text);
   background: var(--wm-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
 }
 
 h1, h2, h3, h4, h5, h6, .font-head {
@@ -140,174 +142,50 @@ button {
   outline-offset: 2px;
 }
 
-/* Studio stage wrapping phone frame on desktop */
-.wm-stage {
-  min-height: 100vh;
-  min-height: 100dvh;
+/* Full-screen Mobile App Viewport — NO desktop rail, NO fake phone bezel/notch */
+.wm-mobile-stage {
   width: 100%;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 28px;
-  padding: 20px 16px;
-  background: var(--wm-studio-bg);
-  transition: background 0.3s ease;
-  position: relative;
-  overflow-x: hidden;
-}
-
-/* Subtle architectural wood-ring watermark in studio background */
-.wm-stage::before {
-  content: '';
-  position: fixed;
-  width: 680px;
-  height: 680px;
-  right: -220px;
-  bottom: -240px;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0.09;
-  background: repeating-radial-gradient(
-    circle at 50% 50%,
-    transparent 0px,
-    transparent 16px,
-    var(--wm-teak) 17px,
-    transparent 19px
-  );
-}
-
-/* Desktop side panel with live prototype controls */
-.wm-studio-rail {
-  width: 270px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  z-index: 2;
-}
-
-.wm-rail-card {
-  background: var(--wm-card);
-  border: 1px solid var(--wm-border);
-  border-radius: var(--wm-radius-card);
-  padding: 16px;
-  box-shadow: var(--wm-shadow-sm);
-}
-
-.wm-rail-title {
-  font-family: var(--wm-font-head);
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--wm-text-muted);
-  margin-bottom: 10px;
-}
-
-.wm-rail-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.wm-rail-btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid var(--wm-border);
-  background: var(--wm-card-muted);
-  color: var(--wm-text);
-  font-size: 13px;
-  font-weight: 600;
-  transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.wm-rail-btn:hover {
-  border-color: var(--wm-primary);
-  background: var(--wm-primary-soft);
-}
-
-.wm-rail-btn.active {
-  background: var(--wm-primary);
-  color: #fff;
-  border-color: var(--wm-primary);
-}
-
-/* Phone Frame — strictly up to 400 x 820 px */
-.wm-phone-shell {
-  width: 400px;
-  max-width: 100%;
-  height: 820px;
-  max-height: calc(100dvh - 36px);
-  background: var(--wm-frame-bezel);
-  border-radius: 44px;
-  padding: 9px;
-  box-shadow: var(--wm-shadow-phone);
-  position: relative;
-  z-index: 3;
-  flex-shrink: 0;
-}
-
-.wm-phone-screen {
-  width: 100%;
-  height: 100%;
-  border-radius: 35px;
   background: var(--wm-bg);
   overflow: hidden;
+}
+
+.wm-mobile-app {
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
   display: flex;
   flex-direction: column;
+  background: var(--wm-bg);
   position: relative;
+  overflow: hidden;
 }
 
-/* Top notch / status bar inside frame */
-.wm-statusbar {
-  height: 28px;
-  flex-shrink: 0;
+@media (min-width: 520px) {
+  .wm-mobile-stage {
+    background: var(--wm-bg-elevated);
+  }
+  .wm-mobile-app {
+    box-shadow: 0 0 40px rgba(41, 28, 14, 0.12);
+    border-left: 1px solid var(--wm-border);
+    border-right: 1px solid var(--wm-border);
+  }
+}
+
+.wm-screen-pane {
+  flex: 1;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 22px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  z-index: 40;
-  position: relative;
-  background: var(--wm-forest);
-  color: #f3e8d8;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
 }
 
-.wm-statusbar.light {
-  background: var(--wm-card);
-  color: var(--wm-text);
-  border-bottom: 1px solid var(--wm-border);
-}
-
-.wm-statusbar.splash {
-  background: #fcfbf8;
-  color: #291c0e;
-}
-
-[data-theme='dark'] .wm-statusbar.splash {
-  background: #140e09;
-  color: #f0e5d6;
-}
-
-.wm-notch-pill {
-  position: absolute;
-  left: 50%;
-  top: 5px;
-  transform: translateX(-50%);
-  width: 82px;
-  height: 18px;
-  border-radius: 999px;
-  background: #070d0a;
-}
-
-.wm-mobile-toolbar {
-  display: none;
+.wm-entry-pane {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* Scrollable inner viewport */
@@ -325,7 +203,7 @@ button {
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 22px;
+  padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
   scroll-behavior: smooth;
 }
 
@@ -340,76 +218,6 @@ button {
   background: rgba(255, 255, 255, 0.18);
 }
 
-/* Responsive full-screen on small screens */
-@media (max-width: 860px) {
-  .wm-stage {
-    flex-direction: column;
-    gap: 12px;
-    padding: 12px 10px 24px;
-  }
-  .wm-studio-rail {
-    display: none;
-  }
-  .wm-mobile-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    width: 400px;
-    max-width: 100%;
-    padding: 6px 8px;
-    background: var(--wm-card);
-    border: 1px solid var(--wm-border);
-    border-radius: 16px;
-    box-shadow: var(--wm-shadow-sm);
-    z-index: 4;
-  }
-  .wm-mobile-toolbar button {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 7px 10px;
-    border-radius: 10px;
-    border: 1px solid var(--wm-border);
-    background: var(--wm-card-muted);
-    font-size: 11.5px;
-    font-weight: 600;
-  }
-  .wm-mobile-toolbar button.primary {
-    background: var(--wm-primary);
-    color: #fff;
-    border-color: var(--wm-primary);
-  }
-}
-
-@media (max-width: 480px) {
-  .wm-stage {
-    padding: 0;
-    gap: 0;
-    background: var(--wm-bg);
-  }
-  .wm-stage::before {
-    display: none;
-  }
-  .wm-mobile-toolbar {
-    display: none;
-  }
-  .wm-phone-shell {
-    width: 100%;
-    height: 100dvh;
-    max-height: none;
-    border-radius: 0;
-    padding: 0;
-    box-shadow: none;
-  }
-  .wm-phone-screen {
-    border-radius: 0;
-  }
-  .wm-notch-pill {
-    display: none;
-  }
-}
-
 /* ==========================================================================
    COMMON HEADER, CARDS, BUTTONS, INPUTS, CHIPS
    ========================================================================== */
@@ -417,7 +225,7 @@ button {
 .wm-header {
   background: var(--wm-forest);
   color: #f4f8f5;
-  padding: 12px 16px 14px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px;
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
@@ -786,7 +594,8 @@ button {
 
 .wm-bottom-nav {
   flex-shrink: 0;
-  height: 68px;
+  min-height: 66px;
+  height: calc(66px + env(safe-area-inset-bottom, 0px));
   background: var(--wm-nav-bg);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--wm-border);
@@ -1346,7 +1155,7 @@ button {
 
 .wm-toast-stack {
   position: absolute;
-  top: 40px;
+  top: calc(12px + env(safe-area-inset-top, 0px));
   left: 12px;
   right: 12px;
   z-index: 90;
