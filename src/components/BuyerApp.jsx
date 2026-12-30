@@ -36,16 +36,52 @@ import {
   ReceiptIndianRupee,
   Sun,
   Moon,
+  Trees,
+  Layers,
+  Factory,
+  Handshake,
+  Axe,
+  Rows3,
+  LayoutPanelTop,
+  Armchair,
+  Hammer,
+  Truck,
+  Recycle,
+  Network,
+  Users,
+  Leaf,
+  Briefcase,
+  Package,
 } from 'lucide-react';
 import { useWoodMart } from '../store/useWoodMartStore.jsx';
 import {
   CATEGORIES,
-  MARKETPLACE_ROLES,
+  WOOD_SERVICES,
+  PLATFORM_BENEFITS,
   UNITS,
   INDIAN_STATES,
   formatINR,
   calcQuoteTotals,
 } from '../data/seedData.js';
+
+const SERVICE_ICONS = {
+  Trees,
+  Layers,
+  Factory,
+  Handshake,
+  Axe,
+  Home,
+  Rows3,
+  LayoutPanelTop,
+  Armchair,
+  Hammer,
+  Truck,
+  Recycle,
+  Network,
+  Users,
+  Clock,
+  Leaf,
+};
 import { WoodTexture } from './WoodTexture.jsx';
 import {
   StatusProgress,
@@ -91,6 +127,7 @@ export default function BuyerApp() {
 
   const [search, setSearch] = useState('');
   const [selectedCat, setSelectedCat] = useState('all');
+  const [catalogMode, setCatalogMode] = useState('services'); // 'services' (default) | 'products'
   const [sortBy, setSortBy] = useState('popular');
   const [filterVerified, setFilterVerified] = useState(false);
   const [filterInStock, setFilterInStock] = useState(false);
@@ -666,53 +703,121 @@ export default function BuyerApp() {
           </div>
         </div>
 
-        {/* Categories — Featured-style wood cards with top-left heading & scroll animation */}
-        <div className="wm-section" style={{ paddingRight: 0 }}>
-          <div className="wm-section-head" style={{ paddingRight: 14 }}>
-            <h3 className="wm-section-title">Timber Categories</h3>
-            <button type="button" className="wm-link-btn" onClick={() => { setSearch(''); setSelectedCat('all'); setBuyerTab('categories'); }}>
+        {/* Services | Products tabbed section (Services open by default) */}
+        <div className="wm-section">
+          <div className="wm-section-head">
+            <h3 className="wm-section-title">
+              {catalogMode === 'services' ? 'Wood Services' : 'Timber Categories'}
+            </h3>
+            <button
+              type="button"
+              className="wm-link-btn"
+              onClick={() => {
+                setSearch('');
+                setSelectedCat('all');
+                setBuyerTab('categories');
+              }}
+            >
               See all <ChevronRight size={14} />
             </button>
           </div>
-          <div className="wm-hscroll wm-cat-hscroll">
-            {CATEGORIES.map((cat, idx) => (
-              <motion.button
-                key={cat.id}
-                type="button"
-                className={`wm-cat-featured-card wm-cat-home-card ${cat.img ? 'has-photo' : `wood-tex ${cat.tex}`}`}
-                initial={{ opacity: 0, x: 18 }}
-                animate={{ opacity: 1, x: 0 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.32, delay: Math.min(idx * 0.045, 0.35), ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => { setSearch(''); setSelectedCat(cat.id); setBuyerTab('categories'); }}
-              >
-                {cat.img && (
-                  <img
-                    src={cat.img}
-                    alt=""
-                    aria-hidden="true"
-                    className="wm-cat-photo-right"
-                    loading="lazy"
-                  />
-                )}
-                <div className="wm-cat-top-left">
-                  <div className="wm-cat-heading">{cat.name}</div>
-                  <span className="wm-cat-count">{cat.count} products</span>
-                </div>
-              </motion.button>
-            ))}
+
+          {/* Two tabs above categories section — default Services */}
+          <div className="wm-seg-tabs mb-3" role="tablist" aria-label="Browse Services or Products">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={catalogMode === 'services'}
+              className={`wm-seg-btn ${catalogMode === 'services' ? 'active' : ''}`}
+              onClick={() => setCatalogMode('services')}
+            >
+              <Briefcase size={14} /> Services
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={catalogMode === 'products'}
+              className={`wm-seg-btn ${catalogMode === 'products' ? 'active' : ''}`}
+              onClick={() => setCatalogMode('products')}
+            >
+              <Package size={14} /> Products
+            </button>
           </div>
+
+          {catalogMode === 'services' ? (
+            <div className="wm-hscroll" style={{ paddingRight: 14 }}>
+              {WOOD_SERVICES.map((srv, idx) => {
+                const SIcon = SERVICE_ICONS[srv.icon] || Trees;
+                return (
+                  <motion.button
+                    key={srv.id}
+                    type="button"
+                    className="wm-service-card wm-service-hcard"
+                    initial={{ opacity: 0, x: 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    whileTap={{ scale: 0.96 }}
+                    transition={{ duration: 0.24, delay: Math.min(idx * 0.03, 0.24) }}
+                    onClick={() => {
+                      setSearch('');
+                      setSelectedCat(srv.catId);
+                      setBuyerTab('categories');
+                    }}
+                  >
+                    <div className={`wm-service-icon ${srv.tone}`}>
+                      <SIcon size={19} strokeWidth={2} />
+                    </div>
+                    <div>
+                      <div className="wm-service-title">{srv.name}</div>
+                    </div>
+                  </motion.button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="wm-hscroll wm-cat-hscroll">
+              {CATEGORIES.map((cat, idx) => (
+                <motion.button
+                  key={cat.id}
+                  type="button"
+                  className={`wm-cat-featured-card wm-cat-home-card ${cat.img ? 'has-photo' : `wood-tex ${cat.tex}`}`}
+                  initial={{ opacity: 0, x: 18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ duration: 0.3, delay: Math.min(idx * 0.035, 0.28), ease: [0.22, 1, 0.36, 1] }}
+                  onClick={() => {
+                    setSearch('');
+                    setSelectedCat(cat.id);
+                    setBuyerTab('categories');
+                  }}
+                >
+                  {cat.img && (
+                    <img
+                      src={cat.img}
+                      alt=""
+                      aria-hidden="true"
+                      className="wm-cat-photo-right"
+                      loading="lazy"
+                    />
+                  )}
+                  <div className="wm-cat-top-left">
+                    <div className="wm-cat-heading">{cat.name}</div>
+                    <span className="wm-cat-count">{cat.count} products</span>
+                  </div>
+                </motion.button>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Featured Product Spotlight — Premium.jpg hero + Explore More */}
+        {/* Featured Products Spotlight — Premium.jpg hero + 2 more featured cards + Explore More */}
         {featured[0] && (
           <div className="wm-section">
             <div className="wm-section-head">
-              <h3 className="wm-section-title">Featured Product</h3>
+              <h3 className="wm-section-title">Featured Products</h3>
               <button
                 type="button"
                 className="wm-link-btn"
-                onClick={() => { setSearch(''); setSelectedCat('all'); setBuyerTab('categories'); }}
+                onClick={() => { setSearch(''); setSelectedCat('all'); setCatalogMode('products'); setBuyerTab('categories'); }}
               >
                 Explore More <ChevronRight size={14} />
               </button>
@@ -753,41 +858,64 @@ export default function BuyerApp() {
               </div>
             </div>
 
+            {/* 2 Additional Featured Product Cards */}
+            {featured.length > 1 && (
+              <div className="wm-grid-2 mt-3">
+                {featured.slice(1, 3).map((p) => {
+                  const sup = state.suppliers.find((s) => s.id === p.supplierId);
+                  return (
+                    <div
+                      key={p.id}
+                      className="wm-card"
+                      style={{ padding: 8, cursor: 'pointer', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
+                      onClick={() => openProduct(p.id)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => e.key === 'Enter' && openProduct(p.id)}
+                    >
+                      <div>
+                        <WoodTexture
+                          tex={p.tex}
+                          img={p.img}
+                          height={96}
+                          radius={12}
+                          badge={<span className="wm-pill amber" style={{ fontSize: 9, padding: '2px 6px' }}>Featured</span>}
+                        />
+                        <div className="font-head fw-700 line-clamp-2 mt-2" style={{ fontSize: 12.5, lineHeight: 1.24 }}>
+                          {p.title}
+                        </div>
+                        <div className="text-xs text-subtle truncate mt-1">{sup?.city} · MOQ {p.moq}</div>
+                      </div>
+                      <div className="wm-between mt-2">
+                        <div className="font-head fw-700 tabular" style={{ fontSize: 13.5, color: 'var(--wm-primary)' }}>
+                          {formatINR(p.price)}<span className="text-xs text-muted fw-600">/{p.unit}</span>
+                        </div>
+                        <button
+                          type="button"
+                          className="wm-btn wm-btn-soft wm-btn-sm"
+                          style={{ minHeight: 28, padding: '2px 8px', fontSize: 10.5 }}
+                          onClick={(e) => { e.stopPropagation(); openEnquiryPrefill(p); }}
+                        >
+                          Enquire
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
             <button
               type="button"
               className="wm-btn wm-btn-outline wm-btn-sm wm-btn-full mt-3"
-              onClick={() => { setSearch(''); setSelectedCat('all'); setBuyerTab('categories'); }}
+              onClick={() => { setSearch(''); setSelectedCat('all'); setCatalogMode('products'); setBuyerTab('categories'); }}
             >
               Explore More Products <ChevronRight size={14} />
             </button>
           </div>
         )}
 
-        {/* Traders, Wood Sellers, Buyers & Furniture Manufacturers visual strip */}
-        <div className="wm-section">
-          <div className="wm-section-head">
-            <h3 className="wm-section-title">Connect Across the Industry</h3>
-          </div>
-          <div className="wm-grid-2">
-            {MARKETPLACE_ROLES.map((mr) => (
-              <button
-                key={mr.id}
-                type="button"
-                className="wm-cat-featured-card has-photo"
-                style={{ height: 92, width: '100%' }}
-                onClick={() => { setSearch(''); setSelectedCat(mr.catId); setBuyerTab('categories'); }}
-              >
-                <img src={mr.img} alt="" aria-hidden="true" className="wm-cat-photo-right" loading="lazy" />
-                <div className="wm-cat-top-left" style={{ maxWidth: '78%', padding: '11px 12px', gap: 3 }}>
-                  <div className="wm-cat-heading" style={{ fontSize: 13.5 }}>{mr.title}</div>
-                  <div className="text-xs" style={{ color: 'rgba(247,241,232,0.88)', fontSize: 10.5 }}>{mr.sub}</div>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Nearby & Verified Suppliers (clean previous layout without images) */}
+        {/* Nearby & Verified Suppliers */}
         <div className="wm-section">
           <div className="wm-section-head">
             <h3 className="wm-section-title">Nearby &amp; Verified Suppliers</h3>
@@ -867,7 +995,7 @@ export default function BuyerApp() {
               </button>
               <div style={{ minWidth: 0 }}>
                 <h2 className="truncate" style={{ fontSize: 18, fontWeight: 800, color: '#fff' }}>
-                  {activeCatObj ? activeCatObj.name : 'All Categories'}
+                  {activeCatObj ? activeCatObj.name : catalogMode === 'services' ? 'Wood Services' : 'Product Categories'}
                 </h2>
                 {activeCatObj && (
                   <div className="text-xs" style={{ opacity: 0.82 }}>
@@ -892,49 +1020,127 @@ export default function BuyerApp() {
           </div>
         </div>
 
-        {/* All Categories — Clean 2-column square grid */}
+        {/* Services | Products tabbed section (default: Services) */}
         {showingAllCategories ? (
           <div className="wm-section">
-            <div className="wm-section-head">
-              <h3 className="wm-section-title">All Categories ({CATEGORIES.length})</h3>
-              <span className="text-xs text-muted">Tap to explore</span>
+            <div className="wm-seg-tabs mb-3" role="tablist" aria-label="Services or Products">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={catalogMode === 'services'}
+                className={`wm-seg-btn ${catalogMode === 'services' ? 'active' : ''}`}
+                onClick={() => setCatalogMode('services')}
+              >
+                <Briefcase size={14} /> Services ({WOOD_SERVICES.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={catalogMode === 'products'}
+                className={`wm-seg-btn ${catalogMode === 'products' ? 'active' : ''}`}
+                onClick={() => setCatalogMode('products')}
+              >
+                <Package size={14} /> Products ({CATEGORIES.length})
+              </button>
             </div>
-            <div className="wm-cat-stack">
-              {CATEGORIES.map((cat, idx) => {
-                const liveCount = publishedProducts.filter((p) => p.categoryId === cat.id).length;
-                return (
-                  <motion.button
-                    key={cat.id}
-                    type="button"
-                    className={`wm-cat-featured-card wm-cat-list-card ${cat.img ? 'has-photo' : `wood-tex ${cat.tex}`}`}
-                    initial={{ opacity: 0, y: 14, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    whileTap={{ scale: 0.96 }}
-                    transition={{ duration: 0.28, delay: Math.min(idx * 0.03, 0.28), ease: [0.22, 1, 0.36, 1] }}
-                    onClick={() => setSelectedCat(cat.id)}
-                  >
-                    {cat.img && (
-                      <img
-                        src={cat.img}
-                        alt=""
-                        aria-hidden="true"
-                        className="wm-cat-photo-right"
-                        loading="lazy"
-                      />
-                    )}
-                    <div className="wm-cat-top-left">
-                      <div className="wm-cat-heading">{cat.name}</div>
-                    </div>
-                    <div className="wm-cat-bottom">
-                      <span className="wm-cat-count">{cat.count} items</span>
-                      {liveCount > 0 && (
-                        <span className="wm-cat-live">{liveCount} live</span>
-                      )}
-                    </div>
-                  </motion.button>
-                );
-              })}
-            </div>
+
+            {catalogMode === 'services' ? (
+              <>
+                <div className="wm-section-head">
+                  <h3 className="wm-section-title">A Complete Wood Platform</h3>
+                  <span className="text-xs text-muted">12 services</span>
+                </div>
+                <div className="wm-service-grid">
+                  {WOOD_SERVICES.map((srv, idx) => {
+                    const SIcon = SERVICE_ICONS[srv.icon] || Trees;
+                    return (
+                      <motion.button
+                        key={srv.id}
+                        type="button"
+                        className="wm-service-card"
+                        initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        whileTap={{ scale: 0.96 }}
+                        transition={{ duration: 0.26, delay: Math.min(idx * 0.025, 0.24) }}
+                        onClick={() => setSelectedCat(srv.catId)}
+                      >
+                        <div className={`wm-service-icon ${srv.tone}`}>
+                          <SIcon size={20} strokeWidth={2} />
+                        </div>
+                        <div>
+                          <div className="wm-service-title">{srv.name}</div>
+                          <div className="wm-service-sub">{srv.desc}</div>
+                        </div>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                {/* Key Benefits strip matching the infographic */}
+                <div className="wm-benefits-card mt-3">
+                  <div className="wm-between mb-2">
+                    <span className="wm-pill success">Key Benefits</span>
+                    <span className="text-xs text-muted fw-600">One Platform</span>
+                  </div>
+                  <div className="wm-grid-2" style={{ gap: 8 }}>
+                    {PLATFORM_BENEFITS.map((b) => {
+                      const BIcon = SERVICE_ICONS[b.icon] || Leaf;
+                      return (
+                        <div key={b.id} className="wm-row" style={{ gap: 7, alignItems: 'flex-start' }}>
+                          <div style={{ width: 26, height: 26, borderRadius: 8, background: 'var(--wm-primary-soft)', color: 'var(--wm-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                            <BIcon size={13} />
+                          </div>
+                          <span className="text-xs fw-600" style={{ lineHeight: 1.25 }}>{b.label}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="wm-section-head">
+                  <h3 className="wm-section-title">All Categories ({CATEGORIES.length})</h3>
+                  <span className="text-xs text-muted">Tap to explore</span>
+                </div>
+                <div className="wm-cat-stack">
+                  {CATEGORIES.map((cat, idx) => {
+                    const liveCount = publishedProducts.filter((p) => p.categoryId === cat.id).length;
+                    return (
+                      <motion.button
+                        key={cat.id}
+                        type="button"
+                        className={`wm-cat-featured-card wm-cat-list-card ${cat.img ? 'has-photo' : `wood-tex ${cat.tex}`}`}
+                        initial={{ opacity: 0, y: 14, scale: 0.97 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        whileTap={{ scale: 0.96 }}
+                        transition={{ duration: 0.28, delay: Math.min(idx * 0.03, 0.28), ease: [0.22, 1, 0.36, 1] }}
+                        onClick={() => setSelectedCat(cat.id)}
+                      >
+                        {cat.img && (
+                          <img
+                            src={cat.img}
+                            alt=""
+                            aria-hidden="true"
+                            className="wm-cat-photo-right"
+                            loading="lazy"
+                          />
+                        )}
+                        <div className="wm-cat-top-left">
+                          <div className="wm-cat-heading">{cat.name}</div>
+                        </div>
+                        <div className="wm-cat-bottom">
+                          <span className="wm-cat-count">{cat.count} items</span>
+                          {liveCount > 0 && (
+                            <span className="wm-cat-live">{liveCount} live</span>
+                          )}
+                        </div>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
           </div>
         ) : (
           <>
@@ -986,6 +1192,42 @@ export default function BuyerApp() {
             </div>
 
             <div className="wm-section">
+              {activeCatObj && (() => {
+                const catSupplierIds = new Set(filteredProducts.map((p) => p.supplierId));
+                const catProviders = state.suppliers.filter((s) => catSupplierIds.has(s.id));
+                if (catProviders.length === 0) return null;
+                return (
+                  <div className="mb-3">
+                    <div className="wm-between mb-2">
+                      <span className="text-xs fw-700 text-muted" style={{ textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                        Verified Providers ({catProviders.length})
+                      </span>
+                      <SampleBadge />
+                    </div>
+                    <div className="wm-hscroll">
+                      {catProviders.map((prov) => (
+                        <button
+                          key={prov.id}
+                          type="button"
+                          className="wm-card"
+                          style={{ width: 206, flexShrink: 0, textAlign: 'left', padding: 10 }}
+                          onClick={() => setActiveSupplierId(prov.id)}
+                        >
+                          <div className="wm-between" style={{ gap: 6 }}>
+                            <span className="wm-pill amber" style={{ fontSize: 9.5, padding: '2px 7px' }}>
+                              {prov.roleTag || prov.type}
+                            </span>
+                            <StarRating value={prov.rating} />
+                          </div>
+                          <div className="font-head fw-700 truncate mt-2" style={{ fontSize: 13 }}>{prov.name}</div>
+                          <div className="text-xs text-muted truncate mt-1">{prov.city} · {prov.years} yrs</div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
               {filteredProducts.length === 0 ? (
                 <EmptyState
                   icon={Search}
@@ -1355,7 +1597,7 @@ export default function BuyerApp() {
 
   const tabs = [
     { id: 'home', label: 'Home', icon: Home },
-    { id: 'categories', label: 'Categories', icon: LayoutGrid },
+    { id: 'categories', label: 'Services', icon: Briefcase },
     { id: 'enquiries', label: 'Enquiries', icon: ClipboardList, badge: state.enquiries.length },
     { id: 'messages', label: 'Messages', icon: MessageSquare },
     { id: 'profile', label: 'Profile', icon: User },

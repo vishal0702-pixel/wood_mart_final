@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { createSeedState, nowTimeLabel, todayShort, formatINR } from '../data/seedData.js';
 
-const STORAGE_KEY = 'woodmart_react_proto_v3';
+const STORAGE_KEY = 'woodmart_react_proto_v4';
 const WoodMartContext = createContext(null);
 
 function loadState() {

@@ -531,32 +531,32 @@ export default function EntryFlow() {
         </div>
 
         {/* Hero Heading */}
-        <div style={{ margin: '10px 0 18px' }}>
-          <h2 style={{ fontSize: 25, fontWeight: 800, lineHeight: 1.12, letterSpacing: '-0.025em' }}>
+        <div style={{ margin: '8px 0 16px', flexShrink: 0 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 800, lineHeight: 1.15, letterSpacing: '-0.02em' }}>
             How would you like to continue?
           </h2>
-          <p className="text-sm text-muted mt-2" style={{ lineHeight: 1.5 }}>
+          <p className="text-sm text-muted mt-2" style={{ lineHeight: 1.48 }}>
             Buyers explore freely and sign in only when enquiring. Sellers verify their account first.
           </p>
         </div>
 
-        {/* Buyer Role Card */}
+        {/* Buyer Role Card (Green accent) */}
         <div className="wm-role-card mb-3">
           <div className="wm-role-card-bar buyer" />
           <div style={{ padding: 16 }}>
             <div className="wm-row" style={{ gap: 12, alignItems: 'flex-start' }}>
               <div className="wm-role-icon buyer">
-                <ShoppingBag size={22} />
+                <ShoppingBag size={21} />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div className="wm-between" style={{ gap: 6 }}>
-                  <h3 style={{ fontSize: 17, fontWeight: 800 }}>Buyer</h3>
+                  <h3 style={{ fontSize: 16.5, fontWeight: 800 }}>Buyer</h3>
                   <span className={`wm-pill ${state.buyerLoggedIn ? 'success' : 'muted'}`}>
                     {state.buyerLoggedIn ? 'Signed In' : 'Guest Mode'}
                   </span>
                 </div>
                 <p className="text-xs text-muted mt-1" style={{ lineHeight: 1.45 }}>
-                  Discover teak, sal &amp; plywood, compare GST-extra quotes and calculate CFT.
+                  Explore services, timber &amp; plywood, compare GST-extra quotes and calculate CFT.
                 </p>
               </div>
             </div>
@@ -582,18 +582,18 @@ export default function EntryFlow() {
           </div>
         </div>
 
-        {/* Seller / Supplier Role Card */}
+        {/* Seller / Supplier Role Card (Maroon Red accent) */}
         <div className="wm-role-card">
           <div className="wm-role-card-bar seller" />
           <div style={{ padding: 16 }}>
             <div className="wm-row" style={{ gap: 12, alignItems: 'flex-start' }}>
               <div className="wm-role-icon seller">
-                <Building2 size={22} />
+                <Building2 size={21} />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div className="wm-between" style={{ gap: 6 }}>
-                  <h3 style={{ fontSize: 17, fontWeight: 800 }}>Seller / Supplier</h3>
-                  <span className={`wm-pill ${state.sellerLoggedIn ? 'success' : state.sellerRegistered ? 'amber' : 'muted'}`}>
+                  <h3 style={{ fontSize: 16.5, fontWeight: 800 }}>Seller / Supplier</h3>
+                  <span className={`wm-pill ${state.sellerLoggedIn ? 'success' : state.sellerRegistered ? 'warning' : 'muted'}`}>
                     {state.sellerLoggedIn ? 'Signed In' : state.sellerRegistered ? 'Login Needed' : 'New Seller'}
                   </span>
                 </div>
@@ -605,7 +605,7 @@ export default function EntryFlow() {
 
             <button
               type="button"
-              className="wm-btn wm-btn-teak wm-btn-full mt-3"
+              className="wm-btn wm-btn-maroon wm-btn-full mt-3"
               onClick={handleSelectSeller}
             >
               {state.sellerLoggedIn ? 'Open Seller Dashboard' : 'Continue as Seller'} <ArrowRight size={16} />
@@ -616,7 +616,12 @@ export default function EntryFlow() {
                 <button type="button" className="wm-btn wm-btn-outline wm-btn-sm" onClick={() => chooseRole('seller', 'login')}>
                   Sign In
                 </button>
-                <button type="button" className="wm-btn wm-btn-soft wm-btn-sm" onClick={() => chooseRole('seller', 'register')}>
+                <button
+                  type="button"
+                  className="wm-btn wm-btn-sm"
+                  style={{ background: 'var(--wm-maroon-soft)', color: 'var(--wm-maroon)' }}
+                  onClick={() => chooseRole('seller', 'register')}
+                >
                   Register Business
                 </button>
               </div>
@@ -624,7 +629,7 @@ export default function EntryFlow() {
           </div>
         </div>
 
-        <p className="text-xs text-subtle mt-3" style={{ textAlign: 'center', lineHeight: 1.5 }}>
+        <p className="text-xs text-subtle mt-3" style={{ textAlign: 'center', lineHeight: 1.5, flexShrink: 0 }}>
           Enquiry-based B2B marketplace · Payment &amp; delivery arranged directly.
         </p>
       </div>

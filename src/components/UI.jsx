@@ -313,8 +313,8 @@ export function ViewsChart({ analytics }) {
                   height: `${pct}%`,
                   borderRadius: '8px 8px 4px 4px',
                   background: idx === data.length - 1
-                    ? 'linear-gradient(180deg, #C99A5B 0%, #8A562D 100%)'
-                    : 'linear-gradient(180deg, #6E473B 0%, #291C0E 100%)',
+                    ? 'linear-gradient(180deg, #7B0D20 0%, #5E0817 100%)'
+                    : 'linear-gradient(180deg, #14692C 0%, #0F4B20 100%)',
                 }}
               />
               <span className="text-xs text-muted fw-600" style={{ fontSize: 10 }}>{d.label}</span>

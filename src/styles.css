@@ -3,93 +3,97 @@
    ========================================================================== */
 
 :root {
-  --wm-forest: #291c0e;
-  --wm-forest-deep: #1b1209;
-  --wm-primary: #6e473b;
-  --wm-primary-hover: #5a392e;
-  --wm-primary-soft: rgba(110, 71, 59, 0.13);
-  --wm-teak: #8a562d;
-  --wm-teak-soft: rgba(167, 141, 120, 0.22);
-  --wm-amber: #c99a5b;
-  --wm-amber-soft: rgba(201, 154, 91, 0.22);
-  --wm-maroon: #7b0d20;
-  --wm-maroon-deep: #5d0817;
-  --wm-cream: #e1d4c2;
+  /* WoodMart Red · Green · Brown Brand Palette */
+  --wm-forest: #13472b;        /* Header — deep forest green */
+  --wm-forest-deep: #0c311d;
+  --wm-primary: #14692c;       /* Primary actions — brand green */
+  --wm-primary-hover: #0f5322;
+  --wm-primary-soft: rgba(20, 105, 44, 0.1);
+  --wm-teak: #6e473b;          /* Secondary timber brown */
+  --wm-teak-soft: rgba(110, 71, 59, 0.11);
+  --wm-amber: #c99a5b;         /* Warm wood gold accent */
+  --wm-amber-soft: rgba(201, 154, 91, 0.18);
+  --wm-maroon: #7b0d20;        /* Brand red / maroon */
+  --wm-maroon-deep: #5e0817;
+  --wm-maroon-soft: rgba(123, 13, 32, 0.1);
+  --wm-cream: #f4efe6;
   --wm-brand-green: #14692c;
 
-  --wm-bg: #e1d4c2;
-  --wm-bg-elevated: #d5c6b2;
-  --wm-card: #f7f1e8;
-  --wm-card-muted: #ede3d5;
-  --wm-text: #291c0e;
-  --wm-text-muted: #5e4638;
-  --wm-text-subtle: #7c6556;
-  --wm-border: #beb5a9;
-  --wm-border-strong: #a78d78;
+  --wm-bg: #f6f2eb;            /* Clean warm alabaster */
+  --wm-bg-elevated: #ece5d9;
+  --wm-card: #ffffff;          /* Crisp white cards */
+  --wm-card-muted: #f7f3ec;
+  --wm-text: #291c0e;          /* Dark espresso brown text */
+  --wm-text-muted: #5e4b3c;
+  --wm-text-subtle: #806c5d;
+  --wm-border: #e2d9cb;        /* Soft warm hairline border */
+  --wm-border-strong: #c8b8a4;
 
-  --wm-success: #166534;
-  --wm-success-bg: #dceadd;
-  --wm-warning: #8a4b08;
-  --wm-warning-bg: #f4e2c2;
-  --wm-danger: #8c1d24;
-  --wm-danger-bg: #f3d6d8;
+  --wm-success: #14692c;
+  --wm-success-bg: #e3f2e7;
+  --wm-warning: #8a5614;
+  --wm-warning-bg: #f8ebd3;
+  --wm-danger: #7b0d20;
+  --wm-danger-bg: #f7e1e5;
   --wm-info: #2d4c6b;
-  --wm-info-bg: #dae4ee;
+  --wm-info-bg: #e3edf6;
 
-  --wm-shadow-sm: 0 2px 10px rgba(41, 28, 14, 0.08);
-  --wm-shadow-md: 0 10px 26px rgba(41, 28, 14, 0.14);
-  --wm-shadow-phone: 0 30px 84px rgba(41, 28, 14, 0.34), 0 0 0 1px rgba(41, 28, 14, 0.16);
+  --wm-shadow-sm: 0 2px 8px rgba(41, 28, 14, 0.05);
+  --wm-shadow-md: 0 8px 22px rgba(41, 28, 14, 0.1);
+  --wm-shadow-phone: 0 30px 84px rgba(41, 28, 14, 0.28), 0 0 0 1px rgba(41, 28, 14, 0.12);
 
   --wm-radius-card: 18px;
-  --wm-radius-btn: 14px;
+  --wm-radius-btn: 13px;
   --wm-radius-sm: 10px;
   --wm-radius-pill: 999px;
 
   --wm-font-head: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   --wm-font-body: 'Figtree', system-ui, -apple-system, sans-serif;
 
-  --wm-studio-bg: radial-gradient(circle at 20% 20%, #f3eadc 0%, #e1d4c2 48%, #c6b6a2 100%);
+  --wm-studio-bg: radial-gradient(circle at 20% 20%, #faf7f2 0%, #ede6da 52%, #ddd2c1 100%);
   --wm-frame-bezel: #1d130a;
-  --wm-nav-bg: rgba(247, 241, 232, 0.95);
+  --wm-nav-bg: rgba(255, 255, 255, 0.96);
 }
 
 [data-theme='dark'] {
-  --wm-forest: #1c120a;
-  --wm-forest-deep: #110b06;
-  --wm-primary: #8a5b4a;
-  --wm-primary-hover: #9f6c58;
-  --wm-primary-soft: rgba(167, 141, 120, 0.22);
+  --wm-forest: #0f2e1d;
+  --wm-forest-deep: #091d12;
+  --wm-primary: #2d9e52;
+  --wm-primary-hover: #38b360;
+  --wm-primary-soft: rgba(45, 158, 82, 0.18);
   --wm-teak: #c99a5b;
-  --wm-teak-soft: rgba(201, 154, 91, 0.18);
-  --wm-amber: #d9aa6a;
-  --wm-amber-soft: rgba(217, 170, 106, 0.2);
-  --wm-brand-green: #4ec474;
+  --wm-teak-soft: rgba(201, 154, 91, 0.16);
+  --wm-amber: #e2b46e;
+  --wm-amber-soft: rgba(226, 180, 110, 0.18);
+  --wm-maroon: #e06176;
+  --wm-maroon-soft: rgba(224, 97, 118, 0.16);
+  --wm-brand-green: #58cf7f;
 
-  --wm-bg: #17100a;
-  --wm-bg-elevated: #22170f;
-  --wm-card: #261a11;
-  --wm-card-muted: #312318;
-  --wm-text: #f0e5d6;
-  --wm-text-muted: #c9b9a6;
-  --wm-text-subtle: #a78d78;
-  --wm-border: #3f2f22;
-  --wm-border-strong: #624a38;
+  --wm-bg: #14100c;
+  --wm-bg-elevated: #1e1711;
+  --wm-card: #211913;
+  --wm-card-muted: #2a2018;
+  --wm-text: #f3ece2;
+  --wm-text-muted: #c8b8a6;
+  --wm-text-subtle: #9d8b79;
+  --wm-border: #362a20;
+  --wm-border-strong: #534133;
 
   --wm-success: #5fd38a;
-  --wm-success-bg: rgba(22, 101, 52, 0.32);
+  --wm-success-bg: rgba(20, 105, 44, 0.3);
   --wm-warning: #eab668;
-  --wm-warning-bg: rgba(138, 75, 8, 0.35);
-  --wm-danger: #f08a90;
-  --wm-danger-bg: rgba(140, 29, 36, 0.35);
+  --wm-warning-bg: rgba(138, 86, 20, 0.32);
+  --wm-danger: #f08a96;
+  --wm-danger-bg: rgba(123, 13, 32, 0.36);
   --wm-info: #8bb4dc;
   --wm-info-bg: rgba(45, 76, 107, 0.36);
 
-  --wm-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.34);
-  --wm-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.48);
-  --wm-shadow-phone: 0 32px 90px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(225, 212, 194, 0.1);
-  --wm-studio-bg: radial-gradient(circle at 20% 20%, #2c1e14 0%, #17100a 52%, #0c0805 100%);
+  --wm-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --wm-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --wm-shadow-phone: 0 32px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(243, 236, 226, 0.08);
+  --wm-studio-bg: radial-gradient(circle at 20% 20%, #241b13 0%, #14100c 52%, #0a0705 100%);
   --wm-frame-bezel: #090603;
-  --wm-nav-bg: rgba(31, 22, 14, 0.95);
+  --wm-nav-bg: rgba(26, 20, 15, 0.96);
 }
 
 *,
@@ -420,8 +424,11 @@ button {
 }
 
 .wm-btn-teak {
-  background: var(--wm-teak);
+  background: var(--wm-maroon);
   color: #ffffff;
+}
+.wm-btn-teak:hover:not(:disabled) {
+  background: var(--wm-maroon-deep);
 }
 
 .wm-btn-outline {
@@ -870,15 +877,15 @@ button {
 .wood-forest-panel {
   background:
     repeating-radial-gradient(circle at 86% 18%,
-      rgba(225, 212, 194, 0.14) 0px,
-      rgba(225, 212, 194, 0.14) 1.5px,
+      rgba(243, 226, 190, 0.14) 0px,
+      rgba(243, 226, 190, 0.14) 1.5px,
       transparent 2.5px,
       transparent 13px),
     repeating-linear-gradient(96deg,
       rgba(255, 255, 255, 0.03) 0px,
       transparent 6px,
-      rgba(0, 0, 0, 0.16) 12px),
-    linear-gradient(135deg, #6e473b 0%, #442b20 55%, #291c0e 100%);
+      rgba(0, 0, 0, 0.14) 12px),
+    linear-gradient(135deg, #14692c 0%, #104624 58%, #291c0e 100%);
 }
 
 .wood-machinery {
@@ -1507,12 +1514,14 @@ button {
   transform: translateY(-1px);
 }
 
-/* Polished Role Selection cards */
+/* Polished Role Selection cards — flex-shrink:0 fixes vertical clipping! */
 .wm-role-card {
   background: var(--wm-card);
   border: 1px solid var(--wm-border);
   border-radius: 20px;
   overflow: hidden;
+  flex-shrink: 0;
+  width: 100%;
   box-shadow: var(--wm-shadow-sm);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
@@ -1523,22 +1532,22 @@ button {
 }
 
 .wm-role-card-bar {
-  height: 5px;
+  height: 4px;
   width: 100%;
 }
 
 .wm-role-card-bar.buyer {
-  background: linear-gradient(90deg, #291c0e 0%, #6e473b 55%, #a78d78 100%);
+  background: linear-gradient(90deg, #14692c 0%, #1f8a42 60%, #6e473b 100%);
 }
 
 .wm-role-card-bar.seller {
-  background: linear-gradient(90deg, #7b0d20 0%, #9b5a19 55%, #c99a5b 100%);
+  background: linear-gradient(90deg, #7b0d20 0%, #a01d35 60%, #c99a5b 100%);
 }
 
 .wm-role-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1551,8 +1560,143 @@ button {
 }
 
 .wm-role-icon.seller {
-  background: var(--wm-amber-soft);
+  background: var(--wm-maroon-soft);
+  color: var(--wm-maroon);
+}
+
+/* Segmented Services / Products Switcher */
+.wm-seg-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--wm-bg-elevated);
+  border: 1px solid var(--wm-border);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.wm-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--wm-text-muted);
+  font-family: var(--wm-font-head);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 10px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.wm-seg-btn.active {
+  background: var(--wm-card);
+  color: var(--wm-primary);
+  box-shadow: 0 2px 8px rgba(41, 28, 14, 0.08);
+}
+
+/* Clean 2-column Wood Services grid */
+.wm-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wm-service-card {
+  background: var(--wm-card);
+  border: 1px solid var(--wm-border);
+  border-radius: 16px;
+  padding: 13px 12px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 112px;
+  box-shadow: var(--wm-shadow-sm);
+  transition: border-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+}
+
+.wm-service-card:hover {
+  border-color: var(--wm-primary);
+  box-shadow: var(--wm-shadow-md);
+}
+
+.wm-service-card:active {
+  transform: scale(0.97);
+}
+
+.wm-service-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wm-service-icon.green {
+  background: rgba(20, 105, 44, 0.11);
+  color: var(--wm-primary);
+}
+
+.wm-service-icon.red {
+  background: rgba(123, 13, 32, 0.1);
+  color: var(--wm-maroon);
+}
+
+.wm-service-icon.brown {
+  background: rgba(110, 71, 59, 0.12);
   color: var(--wm-teak);
+}
+
+.wm-service-title {
+  font-family: var(--wm-font-head);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--wm-text);
+}
+
+.wm-service-sub {
+  font-size: 10.5px;
+  color: var(--wm-text-subtle);
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+/* Home compact horizontal services strip */
+.wm-service-hcard {
+  width: 132px;
+  min-height: 108px;
+  flex-shrink: 0;
+}
+
+/* Key Benefits strip matching infographic */
+.wm-benefits-card {
+  background: linear-gradient(135deg, rgba(20, 105, 44, 0.08) 0%, rgba(255, 255, 255, 0.96) 100%);
+  border: 1px solid rgba(20, 105, 44, 0.22);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+[data-theme='dark'] .wm-benefits-card {
+  background: linear-gradient(135deg, rgba(20, 105, 44, 0.22) 0%, rgba(33, 25, 19, 0.96) 100%);
+  border-color: rgba(88, 207, 127, 0.25);
+}
+
+.wm-btn-maroon {
+  background: var(--wm-maroon);
+  color: #ffffff;
+}
+
+.wm-btn-maroon:hover:not(:disabled) {
+  background: var(--wm-maroon-deep);
 }
 
 @media (max-width: 360px) {
